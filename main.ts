@@ -1,12 +1,14 @@
-// Your Session Has Expired: The One-Line Version That Hurts — make.fun entry.
-// Writes exactly one funny, painful rewrite of the session-expired notice
-// to /output/entry.txt. Node 22, standard library only, no network.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Your Session Has Expired entry: one funny, painful rewrite.
+// Exactly one line: the rewrite of "your session has expired, please log in again".
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const line =
-  'Your session has expired — please log in again. Good news: your unsaved work is safe forever now. No one can ever delete it, because no one can ever find it.';
+const ENTRY =
+  "Your session has expired — please log in again. Good news: your unsaved work is safe forever now. No one can ever delete it, because no one can ever find it.";
 
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), line + '\n', 'utf8');
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+if (ENTRY.split("\n").length !== 1 || ENTRY.length < 1 || ENTRY.length > 199) {
+  throw new Error("entry must be one line of 1-199 chars");
+}
+writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
